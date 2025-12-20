@@ -1,0 +1,91 @@
+<div class="w-full max-w-xl bg-white rounded-2xl shadow-lg p-6 sm:p-8 md:p-10">
+
+  <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-2">Compress Image Online</h1>
+  <p class="text-center text-sm sm:text-base text-gray-600 mb-6">
+    Reduce image size without losing quality. No upload. 100% secure.
+  </p>
+
+  <!-- File Info -->
+  <div id="fileInfo" class="hidden mb-4 text-center">
+    <p id="fileName" class="text-sm font-medium text-gray-700"></p>
+    <p id="fileSize" class="text-xs text-gray-500"></p>
+  </div>
+
+  <!-- Upload Button -->
+  <div class="mb-4 text-center">
+    <label for="imageInput"
+      class="block w-full cursor-pointer bg-blue-50 hover:bg-blue-100 border border-blue-300 text-blue-700 font-medium py-3 rounded-lg transition">
+      📤 Click to Upload Image
+    </label>
+    <input type="file" id="imageInput" accept="image/*" class="hidden" />
+  </div>
+
+  <!-- Drag & Drop -->
+  <div id="dropZone"
+    class="mb-6 border-2 border-dashed border-gray-300 rounded-lg p-6 text-center text-sm text-gray-600 hover:border-blue-400 transition">
+    Or drag & drop an image here
+  </div>
+
+  <!-- Quality & Format -->
+  <div class="mb-4">
+    <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-1">
+      Compression Quality (Lower = More Compression): <span id="qualityValue">0.7</span>
+    </label>
+    <input type="range" id="quality" min="0.1" max="1" step="0.1" value="0.7" class="w-full mb-2" />
+
+    <label class="block text-xs sm:text-sm font-medium text-gray-700 mb-1">
+      Output Format:
+    </label>
+    <select id="outputFormat" class="w-full border border-gray-300 rounded-md p-2 text-sm">
+      <option value="image/jpeg" selected>JPEG</option>
+      <option value="image/png">PNG</option>
+      <option value="image/webp">WebP</option>
+    </select>
+  </div>
+
+  <!-- Buttons -->
+  <div class="flex flex-col space-y-2">
+    <button id="compressBtn"
+      class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-md text-sm sm:text-base disabled:opacity-60 disabled:cursor-not-allowed"
+      disabled>
+      Compress Image
+    </button>
+
+    <button id="resetBtn"
+      class="w-full bg-gray-400 hover:bg-gray-500 text-white font-semibold py-3 rounded-md text-sm sm:text-base">
+      Reset / Change Image
+    </button>
+  </div>
+
+  <!-- Loader -->
+  <div id="loader" class="hidden mt-6 flex flex-col items-center">
+    <img src="/loader.gif" class="w-16 h-16 mb-2" alt="Loading" />
+    <p class="text-sm font-medium text-blue-600">Compressing image...</p>
+  </div>
+
+  <!-- Preview -->
+  <div id="previewSection" class="hidden mt-6 text-center">
+    <p class="text-sm font-medium text-gray-700 mb-2">Compressed Image Preview</p>
+    <img id="previewImage" class="mx-auto max-w-full max-h-64 rounded-xl shadow-md border" />
+    <p id="sizeInfo" class="text-xs text-gray-500 mt-2"></p>
+  </div>
+
+  <!-- Download -->
+  <a id="downloadLink"
+    class="hidden mt-4 block text-center bg-green-600 hover:bg-green-700 text-white py-3 rounded-md text-sm sm:text-base">
+    Download Compressed Image
+  </a>
+
+  <hr class="my-6">
+
+  <h2 class="font-semibold text-sm sm:text-base mb-1">How it works</h2>
+  <p class="text-xs sm:text-sm text-gray-600">Everything runs inside your browser.</p>
+
+  <h2 class="font-semibold text-sm sm:text-base mb-1 mt-3">Is it safe?</h2>
+  <p class="text-xs sm:text-sm text-gray-600">
+    Yes. Images are compressed directly in your browser. Nothing is uploaded.
+  </p>
+
+</div>
+
+<script src="/compress.js"></script>
